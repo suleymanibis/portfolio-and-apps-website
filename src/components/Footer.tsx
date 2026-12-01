@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale, SiteProfile } from "@/types";
 import { getDictionary, resolveClientLocale } from "@/lib/i18n";
@@ -41,14 +40,6 @@ export function Footer({
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <SocialLinks profile={profile} locale={effectiveLocale} variant="footer" />
-          <span className="h-4 w-px bg-slate-200 dark:bg-zinc-800 mx-1" />
-          <Link
-            href="/admin"
-            prefetch={false}
-            className="text-xs text-slate-500 dark:text-zinc-500 hover:text-indigo-500 transition-colors"
-          >
-            {dict.footer.admin}
-          </Link>
         </div>
       </div>
     </footer>

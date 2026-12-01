@@ -8,7 +8,6 @@ import {
   FileText,
   FolderGit2,
   Layers,
-  LayoutDashboard,
   Menu,
   User,
   X,
@@ -101,18 +100,6 @@ export function Navbar({ siteName, locale = "tr" }: NavbarProps) {
         <div className="hidden md:flex items-center gap-2">
           <LanguageToggle locale={effectiveLocale} />
           <ThemeToggle />
-          <Link
-            href="/admin"
-            prefetch={false}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-all ${
-              pathname.startsWith("/admin")
-                ? "border-indigo-500 bg-indigo-600 text-white"
-                : "border-slate-200 dark:border-zinc-800 bg-slate-100/80 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400"
-            }`}
-          >
-            <LayoutDashboard className="w-3.5 h-3.5" />
-            <span>{t.admin}</span>
-          </Link>
         </div>
 
         {/* Mobile Controls */}
@@ -152,15 +139,6 @@ export function Navbar({ siteName, locale = "tr" }: NavbarProps) {
               </Link>
             );
           })}
-          <Link
-            href="/admin"
-            prefetch={false}
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-600 dark:text-indigo-400"
-          >
-            <LayoutDashboard className="w-4 h-4" />
-            <span>{t.adminPanel}</span>
-          </Link>
         </div>
       )}
     </header>
