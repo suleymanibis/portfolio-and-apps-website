@@ -47,6 +47,8 @@ try {
     "/en/apps",
     "/articles",
     "/en/articles",
+    "/repos",
+    "/en/repos",
     "/admin",
     "/robots.txt",
     "/sitemap.xml",
@@ -71,6 +73,26 @@ try {
   assert.equal(trHome.headers.get("content-language"), "tr");
   assert.ok(trHtml.includes('lang="tr"'), "Missing lang=tr on /");
   assert.ok(trHtml.includes("application/ld+json"), "Missing JSON-LD on /");
+  assert.ok(trHtml.includes('id="main-content"'), "Missing skip-link target");
+  assert.ok(trHtml.includes('id="projects"'), "Missing project showcase anchor");
+  assert.ok(trHtml.includes('class="home-directory"'), "Missing links to existing site sections");
+
+  // Keep CMS apps, localized detail pages and download links reachable.
+  const apps = await (await fetch(`${BASE_URL}/api/apps`)).json();
+  for (const app of apps) {
+    for (const prefix of ["", "/en"]) {
+      const response = await fetch(`${BASE_URL}${prefix}/apps/${app.slug}`);
+      assert.equal(response.status, 200, `Broken app detail: ${prefix}/apps/${app.slug}`);
+      const html = await response.text();
+      if (app.downloadUrl) assert.ok(html.includes(app.downloadUrl.replaceAll("&", "&amp;")), `Missing download for ${app.slug}`);
+    }
+  }
+  for (const asset of ["kapsul-apps", "data-warner-overview", "data-warner-apps"]) {
+    const response = await fetch(`${BASE_URL}/showcase/${asset}.webp`);
+    assert.equal(response.status, 200, `Missing showcase image: ${asset}`);
+    assert.ok(response.headers.get("content-type")?.includes("image/webp"));
+    assert.ok((await response.arrayBuffer()).byteLength > 1000, `Empty showcase image: ${asset}`);
+  }
 
   const enAbout = await fetch(`${BASE_URL}/en/about`);
   const enHtml = await enAbout.text();
@@ -118,7 +140,7 @@ try {
   });
   assert.equal(csrfPut.status, 403, "Expected 403 for cross-origin PUT");
 
-  console.log("✔ E2E production HTTP smoke suite passed (15 routes + SEO + security guards).");
+  console.log("✔ Production smoke suite passed (17 routes, localized app details, downloads, showcase images, SEO and security guards).");
 } finally {
   server.kill();
 }

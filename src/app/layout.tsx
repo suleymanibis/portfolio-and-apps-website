@@ -108,10 +108,10 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col bg-dev-grid`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col`}
       >
-        <Navbar siteName={profile.siteName} locale={locale} />
-        <main className="flex-1">{children}</main>
+        <Navbar siteName={profile.siteName} locale={locale} githubUrl={profile.githubUrl} />
+        <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
         <Footer profile={profile} locale={locale} />
       </body>
     </html>

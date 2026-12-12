@@ -2,44 +2,32 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import type { Locale } from "@/types";
 
-export function ThemeToggle() {
+export function ThemeToggle({ locale = "tr" }: { locale?: Locale }) {
   const [dark, setDark] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const en = locale === "en";
 
   useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
     setMounted(true);
-    const isDark = document.documentElement.classList.contains("dark");
-    setDark(isDark);
+    const syncTheme = () => setDark(document.documentElement.classList.contains("dark"));
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
-    const next = !dark;
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
     setDark(next);
-    if (next) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch { /* Theme remains usable when storage is disabled. */ }
   };
 
-  if (!mounted) {
-    return (
-      <div className="w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-800" />
-    );
-  }
-
-  return (
-    <button
-      onClick={toggleTheme}
-      type="button"
-      aria-label="Temayı değiştir"
-      title={dark ? "Açık temaya geç" : "Koyu temaya geç"}
-      className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
-    >
-      {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-    </button>
-  );
+  const label = dark ? (en ? "Switch to light theme" : "Açık temaya geç") : (en ? "Switch to dark theme" : "Koyu temaya geç");
+  return <button onClick={toggleTheme} type="button" className="theme-toggle" aria-label={label} title={label} aria-pressed={mounted ? dark : undefined}>
+    {!mounted ? <span className="theme-icon-placeholder" /> : dark ? <Moon size={21} aria-hidden="true" /> : <Sun size={21} aria-hidden="true" />}
+    <span className="theme-label">{mounted ? (dark ? (en ? "Dark" : "Koyu") : (en ? "Light" : "Açık")) : "—"}</span>
+  </button>;
 }
