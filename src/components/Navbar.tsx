@@ -55,7 +55,7 @@ export function Navbar({ siteName, locale = "tr", githubUrl }: NavbarProps) {
           </details>
         </nav>
         <div className="header-controls">
-          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="header-github"><Github size={20} aria-hidden="true" /><span>GitHub</span></a>}
+          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="header-github" aria-label="GitHub"><Github size={20} aria-hidden="true" /><span>GitHub</span></a>}
           <span className="control-divider" aria-hidden="true" />
           <LanguageToggle locale={effectiveLocale} />
           <span className="control-divider" aria-hidden="true" />
