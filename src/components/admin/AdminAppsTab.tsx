@@ -17,6 +17,8 @@ import type { AppItem, AppStatus } from "@/types";
 import { slugify, statusLabels } from "@/lib/utils";
 import { MarkdownRenderer } from "../MarkdownRenderer";
 import type { AppFormState } from "./types";
+import { AdminImageField } from "./AdminImageField";
+import { ProjectShowcase } from "../ProjectShowcase";
 
 interface AdminAppsTabProps {
   apps: AppItem[];
@@ -270,6 +272,63 @@ export function AdminAppsTab({
           </div>
         </div>
 
+        <fieldset className="space-y-5 rounded-2xl border border-slate-200 dark:border-zinc-800 p-5">
+          <legend className="px-2 text-sm font-semibold">Ana sayfa vitrini</legend>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Vitrin görselleri ana sayfadaki büyük kartta kullanılır. Kapak görseli uygulama listesi ve detay sayfası içindir.
+          </p>
+          <div>
+            <label htmlFor="showcase-layout" className="block text-xs font-semibold mb-1.5">Vitrin görünümü</label>
+            <select
+              id="showcase-layout"
+              value={appForm.showcaseLayout}
+              onChange={event => setAppForm(prev => ({ ...prev, showcaseLayout: event.target.value === "phones" ? "phones" : "image" }))}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-sm"
+            >
+              <option value="image">Geniş ekran görüntüsü</option>
+              <option value="phones">Telefon ekranları</option>
+            </select>
+          </div>
+          <AdminImageField
+            id="app-icon"
+            label="Uygulama ikonu"
+            hint="Kare ve şeffaf arka planlı bir görsel kullanabilirsin."
+            value={appForm.iconUrl}
+            uploading={uploading}
+            onUploadImage={onUploadImage}
+            onChange={url => setAppForm(prev => ({ ...prev, iconUrl: url }))}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <AdminImageField
+              id="showcase-image"
+              label="Vitrin ana görseli"
+              hint={appForm.showcaseLayout === "phones" ? "Telefon düzeni için dikey bir ekran görüntüsü yükle." : "Boş bırakırsan uygulamanın kapak görseli kullanılır."}
+              value={appForm.showcaseImage}
+              uploading={uploading}
+              onUploadImage={onUploadImage}
+              onChange={url => setAppForm(prev => ({ ...prev, showcaseImage: url }))}
+            />
+            {appForm.showcaseLayout === "phones" && <AdminImageField
+              id="showcase-secondary-image"
+              label="İkinci telefon görseli"
+              hint="İsteğe bağlı. Boş bırakırsan tek telefon gösterilir."
+              value={appForm.showcaseSecondaryImage}
+              uploading={uploading}
+              onUploadImage={onUploadImage}
+              onChange={url => setAppForm(prev => ({ ...prev, showcaseSecondaryImage: url }))}
+            />}
+          </div>
+          <div className="space-y-3">
+            <p className="text-xs font-semibold">Vitrin önizlemesi</p>
+            <div inert>
+              <ProjectShowcase
+                app={{ ...appForm, title: appForm.title || "Uygulama adı", techStack: [], createdAt: "", updatedAt: "" }}
+                locale="tr"
+              />
+            </div>
+          </div>
+        </fieldset>
+
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold">
@@ -314,7 +373,7 @@ export function AdminAppsTab({
               }
               className="w-4 h-4 rounded accent-indigo-600"
             />
-            <span>Ana sayfadaki vitrinde öne çıkar</span>
+            <span>Ana sayfadaki büyük vitrinde göster</span>
           </label>
 
           <div className="flex items-center gap-3">
@@ -327,7 +386,7 @@ export function AdminAppsTab({
             </button>
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving || uploading}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold cursor-pointer"
             >
               <Save className="w-4 h-4" />

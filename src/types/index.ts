@@ -1,6 +1,7 @@
 export type Locale = "tr" | "en";
 
 export type AppStatus = "live" | "beta" | "in-progress" | "open-source";
+export type ShowcaseLayout = "image" | "phones";
 
 export interface AppTranslation {
   title: string;
@@ -16,6 +17,10 @@ export interface AppItem {
   tagline: string;
   description: string; // Markdown supported
   coverImage?: string;
+  iconUrl?: string;
+  showcaseImage?: string;
+  showcaseSecondaryImage?: string;
+  showcaseLayout?: ShowcaseLayout;
   category: string;
   techStack: string[];
   demoUrl?: string;
@@ -68,6 +73,7 @@ export interface SiteProfile {
   heroGreeting: string;
   bio: string;
   avatarUrl?: string;
+  logoUrl?: string;
   location?: string;
   availableForWork: boolean;
   githubUrl?: string;

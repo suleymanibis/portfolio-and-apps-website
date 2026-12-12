@@ -110,7 +110,7 @@ export default async function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col`}
       >
-        <Navbar siteName={profile.siteName} locale={locale} githubUrl={profile.githubUrl} />
+        <Navbar siteName={profile.siteName} locale={locale} githubUrl={profile.githubUrl} logoUrl={profile.logoUrl} />
         <main id="main-content" className="flex-1" tabIndex={-1}>{children}</main>
         <Footer profile={profile} locale={locale} />
       </body>

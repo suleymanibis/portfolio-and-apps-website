@@ -6,7 +6,6 @@ import { getPinnedRepos } from "@/lib/github";
 import { getDictionary, getLocale, localePath } from "@/lib/i18n";
 import { buildAlternates, buildWebsiteAndPersonJsonLd, canonicalUrlFor } from "@/lib/seo";
 import { localizeApps, localizeArticles, localizePinnedRepos, localizeProfile } from "@/lib/translator";
-import { AppCard } from "@/components/AppCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PinnedRepoCard } from "@/components/PinnedRepoCard";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
@@ -40,39 +39,33 @@ export default async function HomePage() {
   const en = locale === "en";
   const [rawApps, rawArticles, rawRepos] = await Promise.all([getApps(), getArticles(false), getPinnedRepos(rawProfile.githubUrl)]);
   const featured = rawApps.filter(app => app.featured);
-  const selected = featured.length ? featured : rawApps;
   const [profile, apps, articles, repos] = await Promise.all([
     localizeProfile(rawProfile, locale),
-    localizeApps(selected, locale),
+    localizeApps(featured, locale),
     localizeArticles(rawArticles.slice(0, 3), locale),
     localizePinnedRepos(rawRepos.slice(0, 3), locale),
   ]);
-  const spotlightSlugs = ["kapsul", "data-warner"];
-  const spotlight = [...apps].sort((a, b) => {
-    const rank = (slug: string) => { const index = spotlightSlugs.indexOf(slug); return index < 0 ? 2 : index; };
-    return rank(a.slug) - rank(b.slug);
-  }).slice(0, 2);
-  const otherApps = apps.filter(app => !spotlight.some(project => project.id === app.id));
   const initials = profile.ownerName.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("");
 
   return <div className="home-page site-container">
     <JsonLd data={buildWebsiteAndPersonJsonLd(profile, locale)} />
     <section className="home-intro" aria-labelledby="intro-heading">
-      <span className="intro-monogram" aria-hidden="true" title={profile.roleTitle}>{initials}</span>
+      <span className="intro-monogram" aria-hidden="true" title={profile.roleTitle}>
+        {profile.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={profile.avatarUrl} alt="" width={48} height={48} />
+        ) : initials}
+      </span>
       <h1 id="intro-heading">{profile.heroGreeting}</h1>
       <p className="intro-description">{profile.bio}</p>
       <a href="#projects" className="intro-cta">{en ? "Take a look at my work" : "Çalışmalarıma göz at"}<ArrowDown size={19} aria-hidden="true" /></a>
     </section>
 
     <section id="projects" className="home-showcases" aria-label={dict.home.appsTitle}>
-      {spotlight.length ? spotlight.map(app => <ProjectShowcase key={app.id} app={app} locale={locale} />) : <div className="empty-state">{dict.home.noApps}</div>}
+      {apps.length ? apps.map(app => <ProjectShowcase key={app.id} app={app} locale={locale} />) : <div className="empty-state">{en ? "No projects have been selected for the showcase yet." : "Henüz vitrinde gösterilecek bir proje seçilmedi."}</div>}
     </section>
 
     <div className="home-more">
-      {otherApps.length > 0 && <section className="home-section" aria-labelledby="more-projects">
-        <div className="section-heading"><h2 id="more-projects">{en ? "More things I've built" : "Diğer çalışmalarım"}</h2><Link href={localePath("/apps", locale)}>{dict.home.viewAll}<ArrowRight size={16} aria-hidden="true" /></Link></div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">{otherApps.map(app => <AppCard key={app.id} app={app} locale={locale} />)}</div>
-      </section>}
 
       {repos.length > 0 && <section className="home-section" aria-labelledby="pinned-projects">
         <div className="section-heading"><h2 id="pinned-projects">{dict.home.pinnedTitle}</h2><Link href={localePath("/repos", locale)}>{dict.home.viewAll}<ArrowRight size={16} aria-hidden="true" /></Link></div>

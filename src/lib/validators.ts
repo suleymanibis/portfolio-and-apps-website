@@ -63,6 +63,10 @@ export function sanitizeAppCreateInput(
       tagline,
       description: cleanText(body.description, 50000),
       coverImage: sanitizeImageUrl(body.coverImage),
+      iconUrl: sanitizeImageUrl(body.iconUrl),
+      showcaseImage: sanitizeImageUrl(body.showcaseImage),
+      showcaseSecondaryImage: sanitizeImageUrl(body.showcaseSecondaryImage),
+      showcaseLayout: body.showcaseLayout === "phones" ? "phones" : "image",
       category: cleanText(body.category, 60) || "Genel",
       techStack: cleanStringArray(body.techStack, 20, 40),
       demoUrl: sanitizeHttpUrl(body.demoUrl),
@@ -92,6 +96,14 @@ export function sanitizeAppUpdateInput(
     updates.description = cleanText(body.description, 50000);
   if (body.coverImage !== undefined)
     updates.coverImage = sanitizeImageUrl(body.coverImage);
+  if (body.iconUrl !== undefined)
+    updates.iconUrl = sanitizeImageUrl(body.iconUrl);
+  if (body.showcaseImage !== undefined)
+    updates.showcaseImage = sanitizeImageUrl(body.showcaseImage);
+  if (body.showcaseSecondaryImage !== undefined)
+    updates.showcaseSecondaryImage = sanitizeImageUrl(body.showcaseSecondaryImage);
+  if (body.showcaseLayout === "image" || body.showcaseLayout === "phones")
+    updates.showcaseLayout = body.showcaseLayout;
   if (body.category !== undefined)
     updates.category = cleanText(body.category, 60) || "Genel";
   if (body.techStack !== undefined)
@@ -202,6 +214,7 @@ export function sanitizeProfileInput(
     heroGreeting: cleanText(body.heroGreeting, 240),
     bio: cleanText(body.bio, 1000),
     avatarUrl: sanitizeImageUrl(body.avatarUrl),
+    logoUrl: sanitizeImageUrl(body.logoUrl),
     location: cleanText(body.location, 80),
     availableForWork: Boolean(body.availableForWork),
     githubUrl: sanitizeHttpUrl(body.githubUrl),

@@ -16,6 +16,9 @@ Live Website: **[https://suleymanibis.dev](https://suleymanibis.dev)** (English:
 
 - **Applications Showcase (`/apps` & `/apps/[slug]`)**
   - Searchable, category-filterable software showcase with status badges (`Live`, `Open Source`, `Beta`, `In Progress`), tech-stack tags, version metadata, live demo links, source repository links, release download links, and full Markdown project documentation.
+  - In `/admin → Uygulamalar → Düzenle`, select **Ana sayfadaki büyük vitrinde göster** to show an app on the homepage. Unchecking it removes the homepage card while keeping the app's listing and detail page. No selection leaves the showcase empty.
+  - Each app supports an editable icon, a separate showcase image, and either a wide image or phone layout with an optional second screenshot. Upload images or enter their URLs; the editor includes a preview. An empty showcase image uses the app cover.
+  - Site logo and homepage profile image are editable under **Profil & Site Ayarları**. Clearing them restores the infinity symbol and initials.
 
 - **Pinned GitHub Repositories (`/repos` & Homepage Showcase)**
   - Automatically syncs pinned repositories from the configured GitHub profile and enriches them via the GitHub REST API (stars, forks, programming language colors, topics, homepage links, and last push timestamps) with 15-minute ISR caching.

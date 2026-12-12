@@ -13,9 +13,10 @@ interface NavbarProps {
   siteName: string;
   locale?: Locale;
   githubUrl?: string;
+  logoUrl?: string;
 }
 
-export function Navbar({ siteName, locale = "tr", githubUrl }: NavbarProps) {
+export function Navbar({ siteName, locale = "tr", githubUrl, logoUrl }: NavbarProps) {
   const pathname = usePathname() || "/";
   const effectiveLocale = resolveClientLocale(pathname, locale);
   const cleanPathname = stripLocalePrefix(pathname);
@@ -38,7 +39,10 @@ export function Navbar({ siteName, locale = "tr", githubUrl }: NavbarProps) {
       <a className="skip-link" href="#main-content">{en ? "Skip to content" : "İçeriğe geç"}</a>
       <div className="site-header-inner">
         <Link href={localePath("/", effectiveLocale)} className="site-brand" aria-label={siteName}>
-          <InfinityIcon aria-hidden="true" className="brand-symbol" strokeWidth={1.6} />
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoUrl} alt="" className="brand-symbol brand-image" width={36} height={36} />
+          ) : <InfinityIcon aria-hidden="true" className="brand-symbol" strokeWidth={1.6} />}
           <span>{siteName.toLowerCase() === "suleymanibis.dev" ? "süleyman" : siteName}</span>
         </Link>
         <nav className="desktop-nav" aria-label={en ? "Main navigation" : "Ana menü"}>

@@ -11,7 +11,8 @@
     "check:db": "node tests/check-db.mjs",
     "test": "node --no-warnings --import ./tests/register-alias.mjs --test tests/*.test.mts",
     "test:smoke": "node tests/smoke-e2e.mjs",
-    "ci": "npm run check:db && npm run typecheck && npm test && npm run build && npm run test:smoke"
+    "test:cms": "node tests/cms-e2e.mjs",
+    "ci": "npm run check:db && npm run typecheck && npm test && npm run build && npm run test:smoke && npm run test:cms"
   },
   "overrides": {
     "postcss": "^8.5.32"

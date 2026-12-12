@@ -417,7 +417,7 @@ export function sanitizeMarkdownHref(href: string | undefined): string {
 export function sanitizeImageUrl(value: unknown): string {
   const raw = cleanText(value, 500);
   if (!raw) return "";
-  if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(raw) && !raw.includes("..")) {
+  if (/^\/(uploads|showcase)\/[a-zA-Z0-9._-]+$/.test(raw) && !raw.includes("..")) {
     return raw;
   }
   return sanitizeHttpUrl(raw);

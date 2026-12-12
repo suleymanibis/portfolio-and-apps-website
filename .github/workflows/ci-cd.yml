@@ -98,6 +98,9 @@ jobs:
           ADMIN_PASSWORD_HASH: "scrypt:00112233445566778899aabbccddeeff:00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
         run: npm run test:smoke
 
+      - name: Verify CMS images and showcase selection in isolated storage
+        run: npm run test:cms
+
   post-deploy-verification:
     name: Production CD & Live Health Check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

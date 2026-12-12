@@ -32,6 +32,7 @@ export function normalizeDbOnRead(rawDb: DatabaseSchema): DatabaseSchema {
     profile: {
       ...rawDb.profile,
       avatarUrl: sanitizeImageUrl(rawDb.profile?.avatarUrl),
+      logoUrl: sanitizeImageUrl(rawDb.profile?.logoUrl),
       githubUrl: sanitizeHttpUrl(rawDb.profile?.githubUrl),
       twitterUrl: sanitizeHttpUrl(rawDb.profile?.twitterUrl),
       linkedinUrl: sanitizeHttpUrl(rawDb.profile?.linkedinUrl),
@@ -55,6 +56,10 @@ export function normalizeDbOnRead(rawDb: DatabaseSchema): DatabaseSchema {
       ? rawDb.apps.map((app) => ({
           ...app,
           coverImage: sanitizeImageUrl(app.coverImage),
+          iconUrl: sanitizeImageUrl(app.iconUrl),
+          showcaseImage: sanitizeImageUrl(app.showcaseImage),
+          showcaseSecondaryImage: sanitizeImageUrl(app.showcaseSecondaryImage),
+          showcaseLayout: app.showcaseLayout === "phones" ? "phones" as const : "image" as const,
           demoUrl: sanitizeHttpUrl(app.demoUrl),
           repoUrl: sanitizeHttpUrl(app.repoUrl),
           downloadUrl: sanitizeHttpUrl(app.downloadUrl),

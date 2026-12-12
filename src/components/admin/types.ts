@@ -1,4 +1,4 @@
-import type { AppStatus } from "@/types";
+import type { AppStatus, ShowcaseLayout } from "@/types";
 
 export type AdminTab = "overview" | "apps" | "articles" | "about" | "profile";
 
@@ -9,6 +9,10 @@ export interface AppFormState {
   tagline: string;
   description: string;
   coverImage: string;
+  iconUrl: string;
+  showcaseImage: string;
+  showcaseSecondaryImage: string;
+  showcaseLayout: ShowcaseLayout;
   category: string;
   techStackInput: string;
   demoUrl: string;
@@ -44,6 +48,10 @@ export const emptyAppForm: AppFormState = {
   tagline: "",
   description: "",
   coverImage: "",
+  iconUrl: "",
+  showcaseImage: "",
+  showcaseSecondaryImage: "",
+  showcaseLayout: "image",
   category: "Web Uygulaması",
   techStackInput: "",
   demoUrl: "",
@@ -51,7 +59,7 @@ export const emptyAppForm: AppFormState = {
   downloadUrl: "",
   version: "v1.0.0",
   status: "live",
-  featured: true,
+  featured: false,
 };
 
 export const emptyArticleForm: ArticleFormState = {

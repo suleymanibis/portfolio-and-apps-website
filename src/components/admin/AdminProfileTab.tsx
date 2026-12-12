@@ -3,11 +3,14 @@
 import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { Save, User } from "lucide-react";
 import type { SiteProfile } from "@/types";
+import { AdminImageField } from "./AdminImageField";
 
 interface AdminProfileTabProps {
   profile: SiteProfile;
   setProfile: Dispatch<SetStateAction<SiteProfile>>;
   saving: boolean;
+  uploading: boolean;
+  onUploadImage: (file: File) => Promise<string | null>;
   onSubmit: (e: FormEvent) => void;
 }
 
@@ -15,6 +18,8 @@ export function AdminProfileTab({
   profile,
   setProfile,
   saving,
+  uploading,
+  onUploadImage,
   onSubmit,
 }: AdminProfileTabProps) {
   return (
@@ -30,6 +35,24 @@ export function AdminProfileTab({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <AdminImageField
+          id="site-logo"
+          label="Site logosu"
+          hint="Üst menüdeki logo. Boş bırakırsan varsayılan sonsuzluk simgesi gösterilir."
+          value={profile.logoUrl || ""}
+          uploading={uploading}
+          onUploadImage={onUploadImage}
+          onChange={url => setProfile(prev => ({ ...prev, logoUrl: url }))}
+        />
+        <AdminImageField
+          id="profile-avatar"
+          label="Ana sayfa profil görseli"
+          hint="Giriş alanındaki baş harflerin yerine gösterilir."
+          value={profile.avatarUrl || ""}
+          uploading={uploading}
+          onUploadImage={onUploadImage}
+          onChange={url => setProfile(prev => ({ ...prev, avatarUrl: url }))}
+        />
         <div>
           <label className="block text-xs font-semibold mb-1.5">
             Site Adı (Üst menüde görünür)
@@ -239,7 +262,7 @@ export function AdminProfileTab({
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploading}
           className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold cursor-pointer"
         >
           <Save className="w-4 h-4" />

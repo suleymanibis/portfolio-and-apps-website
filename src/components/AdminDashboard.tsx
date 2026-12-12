@@ -176,6 +176,10 @@ export function AdminDashboard({
       tagline: app.tagline,
       description: app.description,
       coverImage: app.coverImage || "",
+      iconUrl: app.iconUrl || "",
+      showcaseImage: app.showcaseImage || "",
+      showcaseSecondaryImage: app.showcaseSecondaryImage || "",
+      showcaseLayout: app.showcaseLayout || "image",
       category: app.category,
       techStackInput: app.techStack.join(", "),
       demoUrl: app.demoUrl || "",
@@ -200,6 +204,10 @@ export function AdminDashboard({
         tagline: appForm.tagline,
         description: appForm.description,
         coverImage: appForm.coverImage,
+        iconUrl: appForm.iconUrl,
+        showcaseImage: appForm.showcaseImage,
+        showcaseSecondaryImage: appForm.showcaseSecondaryImage,
+        showcaseLayout: appForm.showcaseLayout,
         category: appForm.category,
         techStack: appForm.techStackInput
           .split(",")
@@ -352,12 +360,14 @@ export function AdminDashboard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(profile),
       });
-      if (res.ok) {
-        const updated = await res.json();
-        setProfile(updated);
-        showToast("Site ve profil bilgileri güncellendi!");
-        router.refresh();
+      const updated = await res.json();
+      if (!res.ok) {
+        alert(updated.error || "Profil bilgileri kaydedilemedi.");
+        return;
       }
+      setProfile(updated);
+      showToast("Site ve profil bilgileri güncellendi!");
+      router.refresh();
     } finally {
       setSaving(false);
     }
@@ -573,6 +583,8 @@ export function AdminDashboard({
           profile={profile}
           setProfile={setProfile}
           saving={saving}
+          uploading={uploading}
+          onUploadImage={uploadImageFile}
           onSubmit={handleSaveProfile}
         />
       )}
